@@ -4,6 +4,10 @@
   <img
     class="orm-cover__logo"
     src="assets/orm-logo.png"
+    width="900"
+    height="324"
+    decoding="async"
+    fetchpriority="high"
     alt="Open Research for Music"
   >
 
@@ -14,7 +18,14 @@
 
   <figure class="orm-cover__photo">
     <img
-      src="assets/water-ripples.png"
+      src="assets/water-ripples-800.webp"
+      srcset="assets/water-ripples-800.webp 800w,
+              assets/water-ripples-1600.webp 1600w"
+      sizes="(max-width: 767px) 92vw, 900px"
+      width="1600"
+      height="1131"
+      decoding="async"
+      fetchpriority="high"
       alt="Water ripples spreading across the water"
     >
 

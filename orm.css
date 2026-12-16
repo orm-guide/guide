@@ -20,14 +20,15 @@
   --orm-gutter: clamp(1rem, 3vw, 2.75rem);
 
   --img-logo: url("assets/orm-logo.png");
-  --img-ripples: url("assets/water-ripples.png");
+  --img-ripples: url("assets/water-ripples-800.webp");
   --img-rings-a: url("assets/dots-rings-a.png");
   --img-rings-b: url("assets/dots-rings-b.png");
   --img-halftone: url("assets/dither-halftone-fade.png");
+  --img-halftone-sm: url("assets/dither-halftone-fade-sm.png");
 
-  --tex-slate: url("assets/texture-slate.png");
-  --tex-moire: url("assets/texture-moire.png");
-  --tex-grain: url("assets/texture-grain.png");
+  --tex-slate: url("assets/texture-slate.webp");
+  --tex-moire: url("assets/texture-moire.webp");
+  --tex-grain: url("assets/texture-grain.webp");
 }
 
 /* 2. Global reset and scrolling background */
@@ -56,71 +57,81 @@ body {
 }
 
 /*
-  Background artwork scrolls with the document.
-  Multiple layers give the impression of translucent,
-  overlapping fragments without obscuring the text.
+  Background artwork.
+  1) Dither dots: a small, fixed, faint strip on the RIGHT edge of the screen.
+     The image is pre-mirrored (dense edge on the right). Phones get a half-size
+     file and a narrower strip so nothing sits behind the text.
+  2) Large textures: wide screens only (>= 992px). Phones never download them.
 */
 
-body::before {
+html::before {
   content: "";
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 120px;
   z-index: -1;
   pointer-events: none;
+  background: var(--img-halftone-sm) right top / 120px auto repeat-y;
+  opacity: 0.28;
+}
 
-  background-image:
-    var(--img-halftone),
-    var(--img-ripples),
-    var(--tex-slate),
-    var(--tex-moire),
-    var(--tex-grain),
-    var(--tex-slate),
-    var(--tex-moire),
-    var(--tex-grain),
-    var(--tex-slate),
-    var(--tex-moire),
-    var(--tex-grain);
+@media (min-width: 768px) {
+  html::before {
+    width: 240px;
+    background: var(--img-halftone) right top / 240px auto repeat-y;
+    opacity: 0.22;
+  }
+}
 
-  background-position:
-    right top,
-    82% 3000px,
-    25% 800px,
-    94% 1600px,
-    31% 2200px,
-    45% 3800px,
-    97% 4600px,
-    27% 5400px,
-    80% 6200px,
-    36% 7000px,
-    68% 7800px;
+@media (min-width: 992px) {
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
 
-  background-size:
-    240px auto,
-    min(36vw, 430px) auto,
-    500px auto,
-    500px auto,
-    500px auto,
-    500px auto,
-    500px auto,
-    500px auto,
-    500px auto,
-    500px auto,
-    500px auto;
+    background-image:
+      var(--img-ripples),
+      var(--tex-slate),
+      var(--tex-moire),
+      var(--tex-grain),
+      var(--tex-slate),
+      var(--tex-moire),
+      var(--tex-grain),
+      var(--tex-slate),
+      var(--tex-moire),
+      var(--tex-grain);
 
-  background-repeat:
-    repeat-y,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat;
+    background-position:
+      82% 3000px,
+      25% 800px,
+      94% 1600px,
+      31% 2200px,
+      45% 3800px,
+      97% 4600px,
+      27% 5400px,
+      80% 6200px,
+      36% 7000px,
+      68% 7800px;
 
-  opacity: 0.2;
+    background-size:
+      min(36vw, 430px) auto,
+      500px auto,
+      500px auto,
+      500px auto,
+      500px auto,
+      500px auto,
+      500px auto,
+      500px auto,
+      500px auto,
+      500px auto;
+
+    background-repeat: no-repeat;
+    opacity: 0.2;
+  }
 }
 
 /* Keep the actual page surfaces transparent so the texture shows. */
@@ -196,19 +207,36 @@ b {
 
 /* 4. Persistent top navigation and logo */
 
+/* Quarto already pins this bar (fixed-top) and reserves space for it.
+   Do NOT set position here: sticky leaves a blank band above the bar. */
 #quarto-header {
-  position: sticky;
-  top: 0;
   z-index: 1000;
+}
+
+/* The mobile toolbar: solid white, thin rule, no box around the title */
+#quarto-header .quarto-secondary-nav {
+  background: #fff;
+  border-bottom: 2px solid var(--orm-ink);
+}
+
+#quarto-header .quarto-btn-toggle {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  transform: none;
+}
+
+#quarto-header .breadcrumb {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #quarto-header .navbar {
   min-height: 76px;
   padding: 0.6rem var(--orm-gutter);
-  background: rgba(255, 255, 255, 0.94);
+  background: #fff;
   border-bottom: 1px solid var(--orm-line);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 #quarto-header .navbar-container {
@@ -301,7 +329,7 @@ main.content {
 /* Keep the navigation sidebar at the left. */
 
 #quarto-sidebar {
-  background: rgba(255, 255, 255, 0.76);
+  background: #fff;
 }
 
 #quarto-sidebar .sidebar-item {
@@ -473,7 +501,6 @@ html.orm-index #quarto-document-content {
   max-height: none;
   object-fit: contain;
   object-position: center;
-  filter: grayscale(100%);
 }
 
 /* Dot rings sit near the bottom of the water image. */
@@ -538,7 +565,7 @@ html.orm-index #quarto-document-content > p {
   line-height: 1.8;
 }
 
-html.orm-index .btn {
+html.orm-index #quarto-document-content .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -557,22 +584,22 @@ html.orm-index .btn {
     background-color 180ms ease;
 }
 
-html.orm-index .btn:hover {
+html.orm-index #quarto-document-content .btn:hover {
   transform: translate(4px, 4px) rotate(-1deg);
   box-shadow: none;
 }
 
-html.orm-index .btn-primary {
+html.orm-index #quarto-document-content .btn-primary {
   background: var(--orm-accent);
   color: var(--orm-ink);
 }
 
-html.orm-index .btn-outline-secondary {
+html.orm-index #quarto-document-content .btn-outline-secondary {
   background: var(--orm-white);
   color: var(--orm-ink);
 }
 
-html.orm-index .btn-outline-secondary:hover {
+html.orm-index #quarto-document-content .btn-outline-secondary:hover {
   background: var(--orm-accent);
 }
 
@@ -778,6 +805,95 @@ blockquote {
 
   .orm-cover__rings-a {
     right: 2%;
+  }
+}
+
+/* 14b. Phone polish (<= 767px): calmer spacing, no boxes around plain text */
+
+@media (max-width: 767px) {
+  body {
+    line-height: 1.6;
+  }
+
+  /* Quarto already supplies ~1.5em side gutters; don't stack ours on top */
+  #quarto-document-content {
+    padding: 1rem 0 3rem;
+  }
+
+  /* The hidden heading-anchor icon wraps onto its own line on phones
+     and leaves a blank row under every heading */
+  .anchorjs-link {
+    display: none !important;
+  }
+
+  html:not(.orm-index) #title-block-header {
+    padding: 0.75rem 0 0.25rem;
+  }
+
+  html:not(.orm-index) #title-block-header .title {
+    padding: 0.35rem 0.65rem;
+    margin-bottom: 1rem;
+    box-shadow: 3px 3px 0 var(--orm-ink);
+    font-size: 1.5rem;
+  }
+
+  .quarto-title-meta {
+    font-size: 0.85rem;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.9rem;
+    font-size: 1.4rem;
+  }
+
+  #quarto-document-content h2::before {
+    margin-right: 0.3em;
+  }
+
+  h3 {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+
+  #quarto-document-content ul,
+  #quarto-document-content ol {
+    padding-left: 1.25rem;
+  }
+
+  #quarto-document-content li {
+    margin-bottom: 0.35rem;
+  }
+
+  div.callout.callout {
+    margin: 1.1rem 0;
+    box-shadow: 2px 2px 0 #000;
+  }
+
+  #quarto-document-content table {
+    font-size: 0.85rem;
+  }
+
+  #quarto-document-content th,
+  #quarto-document-content td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  /* Comfortable tap targets in the open menu */
+  #quarto-sidebar .sidebar-link {
+    padding: 0.55rem 0.6rem;
+  }
+
+  .orm-cover {
+    padding-top: 1rem;
   }
 }
 
