@@ -53,7 +53,7 @@ In music research, there is room for improvement in _transparency_ and _reproduc
 
 ## Authors
 
-This is a collaborative enterprise, where various authors contribute to specific sections and themes, see also @sec-preface.
+This is a collaborative enterprise, where various authors contribute to specific sections and themes ([see also, Preface](preface.qmd)).
 
 - Tuomas Eerola (Finland), see [Department of Music, Arts, and Culture, University of Jyväskylä, Finland](https://www.jyu.fi/en/people/tuomas-eerola/)
 - Johanna Devaney (US), see [Brooklyn College, CUNY](https://www.brooklyn.edu/faculty-staff/johanna-devaney/)
