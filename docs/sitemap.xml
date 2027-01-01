@@ -2,46 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://orm-guide.github.io/guide/index.html</loc>
-    <lastmod>2026-11-17T14:54:04.060Z</lastmod>
+    <lastmod>2026-12-16T09:14:17.340Z</lastmod>
   </url>
   <url>
     <loc>https://orm-guide.github.io/guide/preface.html</loc>
-    <lastmod>2026-11-17T14:53:28.465Z</lastmod>
+    <lastmod>2026-11-13T10:14:30.290Z</lastmod>
   </url>
   <url>
     <loc>https://orm-guide.github.io/guide/section1.html</loc>
-    <lastmod>2026-11-17T15:21:23.919Z</lastmod>
-  </url>
-  <url>
-    <loc>https://orm-guide.github.io/guide/section2.html</loc>
-    <lastmod>2026-11-17T16:59:05.380Z</lastmod>
-  </url>
-  <url>
-    <loc>https://orm-guide.github.io/guide/section3.html</loc>
-    <lastmod>2026-11-17T09:42:20.313Z</lastmod>
-  </url>
-  <url>
-    <loc>https://orm-guide.github.io/guide/section4.html</loc>
-    <lastmod>2026-11-17T19:12:47.279Z</lastmod>
+    <lastmod>2026-11-14T09:38:22.425Z</lastmod>
   </url>
   <url>
     <loc>https://orm-guide.github.io/guide/section5.html</loc>
-    <lastmod>2026-11-17T20:13:59.858Z</lastmod>
+    <lastmod>2026-11-14T09:38:22.426Z</lastmod>
+  </url>
+  <url>
+    <loc>https://orm-guide.github.io/guide/section3.html</loc>
+    <lastmod>2026-11-13T10:37:14.164Z</lastmod>
+  </url>
+  <url>
+    <loc>https://orm-guide.github.io/guide/section2.html</loc>
+    <lastmod>2026-11-14T09:38:22.426Z</lastmod>
+  </url>
+  <url>
+    <loc>https://orm-guide.github.io/guide/section4.html</loc>
+    <lastmod>2026-11-13T10:14:30.291Z</lastmod>
   </url>
   <url>
     <loc>https://orm-guide.github.io/guide/section6.html</loc>
-    <lastmod>2026-11-17T09:42:20.315Z</lastmod>
+    <lastmod>2026-11-13T10:14:30.291Z</lastmod>
   </url>
   <url>
     <loc>https://orm-guide.github.io/guide/section7.html</loc>
-    <lastmod>2026-11-17T09:42:20.315Z</lastmod>
+    <lastmod>2026-11-14T09:38:22.427Z</lastmod>
   </url>
   <url>
     <loc>https://orm-guide.github.io/guide/resources.html</loc>
-    <lastmod>2026-11-17T20:49:03.156Z</lastmod>
+    <lastmod>2026-11-13T10:14:30.290Z</lastmod>
   </url>
   <url>
     <loc>https://orm-guide.github.io/guide/references.html</loc>
-    <lastmod>2026-11-17T09:42:20.311Z</lastmod>
+    <lastmod>2026-11-13T10:14:30.290Z</lastmod>
   </url>
 </urlset>
